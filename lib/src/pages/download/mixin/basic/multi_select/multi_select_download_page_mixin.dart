@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:get/get.dart';
 import 'package:jhentai/src/widget/fade_slide_widget.dart';
 
 import 'multi_select_download_page_logic_mixin.dart';
@@ -20,7 +20,23 @@ mixin MultiSelectDownloadPageMixin on StatelessWidget {
         axis: Axis.vertical,
         child: BottomAppBar(
           child: Row(
-            children: buildBottomAppBarButtons(),
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  primary: false,
+                  child: Row(children: [
+                    IconButton(
+                      icon: const Icon(Icons.favorite_outline),
+                      tooltip: 'favorite'.tr,
+                      onPressed: multiSelectDownloadPageState.selectedGids.isEmpty ? null : multiSelectDownloadPageLogic.handleMultiFavorite,
+                    ),
+                    ...buildBottomAppBarButtons(),
+                  ]),
+                ),
+              ),
+              IconButton(icon: const Icon(Icons.close), onPressed: multiSelectDownloadPageLogic.exitSelectMode),
+            ],
           ),
         ),
       ),

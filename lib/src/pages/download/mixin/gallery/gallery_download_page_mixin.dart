@@ -27,8 +27,6 @@ mixin GalleryDownloadPageMixin on StatelessWidget implements Scroll2TopPageMixin
       IconButton(icon: const Icon(Icons.refresh), onPressed: galleryDownloadPageLogic.handleMultiReDownloadItems),
       IconButton(icon: const Icon(Icons.bookmark), onPressed: galleryDownloadPageLogic.handleMultiChangeGroup),
       IconButton(icon: const Icon(Icons.delete), onPressed: galleryDownloadPageLogic.handleMultiDelete),
-      const Expanded(child: SizedBox()),
-      IconButton(icon: const Icon(Icons.close), onPressed: multiSelectDownloadPageLogic.exitSelectMode),
     ];
   }
 }

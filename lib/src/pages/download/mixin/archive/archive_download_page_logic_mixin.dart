@@ -35,6 +35,9 @@ mixin ArchiveDownloadPageLogicMixin on GetxController
   @override
   MultiSelectDownloadPageStateMixin get multiSelectDownloadPageState => archiveDownloadPageState;
 
+  @override
+  String? favoriteGalleryUrl(int gid) => archiveDownloadService.archives.firstWhereOrNull((archive) => archive.gid == gid)?.galleryUrl;
+
   Future<bool> confirmDestructiveAction({required String title, String? content}) async {
     if (!preferenceSetting.confirmDestructiveActions.isTrue) {
       return true;
