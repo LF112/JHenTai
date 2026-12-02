@@ -28,6 +28,9 @@ mixin GalleryDownloadPageLogicMixin on GetxController
 
   final GalleryDownloadService downloadService = galleryDownloadService;
 
+  @override
+  String? favoriteGalleryUrl(int gid) => downloadService.galleryDownloadInfos[gid]?.galleryUrl;
+
   Future<bool> confirmDestructiveAction({required String title, String? content}) async {
     if (!preferenceSetting.confirmDestructiveActions.isTrue) {
       return true;
