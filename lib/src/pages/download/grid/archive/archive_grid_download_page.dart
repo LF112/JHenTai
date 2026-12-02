@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:blur/blur.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:jhentai/src/pages/download/reset_reading_progress_action.dart';
 import 'package:jhentai/src/config/ui_config.dart';
 import 'package:jhentai/src/database/database.dart';
 import 'package:jhentai/src/mixin/scroll_to_top_page_mixin.dart';
@@ -90,9 +91,14 @@ class ArchiveGridDownloadPage extends StatelessWidget with Scroll2TopPageMixin, 
                 children: [const Icon(Icons.search), const SizedBox(width: 12), Text('search'.tr)],
               ),
             ),
+            ResetReadingProgressAction.menuItem(),
           ];
         },
-        onSelected: (value) {
+        onSelected: (value) async {
+          if (value == ResetReadingProgressAction.menuValue) {
+            await ResetReadingProgressAction.confirmAndReset(context);
+            return;
+          }
           if (value == 0) {
             DownloadPageBodyTypeChangeNotification(bodyType: DownloadPageBodyType.list).dispatch(context);
           }

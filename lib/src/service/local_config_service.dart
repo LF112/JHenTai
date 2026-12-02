@@ -39,6 +39,11 @@ class LocalConfig {
 LocalConfigService localConfigService = LocalConfigService();
 
 class LocalConfigService with JHLifeCircleBeanErrorCatch implements JHLifeCircleBean {
+  LocalConfigService({AppDb? database}) : _database = database;
+
+  final AppDb? _database;
+  AppDb get _db => _database ?? appDb;
+
   static const String defaultSubConfigKey = '';
 
   @override
@@ -48,14 +53,14 @@ class LocalConfigService with JHLifeCircleBeanErrorCatch implements JHLifeCircle
   Future<void> doAfterBeanReady() async {}
 
   Future<int> write({required ConfigEnum configKey, String subConfigKey = defaultSubConfigKey, required String value}) {
-    return appDb.managers.localConfig.create(
+    return _db.managers.localConfig.create(
       (l) => l(configKey: configKey.key, subConfigKey: subConfigKey, value: value, utime: DateTime.now().toString()),
       mode: InsertMode.insertOrReplace,
     );
   }
 
   Future<void> batchWrite(List<LocalConfigCompanion> localConfigs) async {
-    return appDb.managers.localConfig.bulkCreate(
+    return _db.managers.localConfig.bulkCreate(
       (l) => localConfigs
           .map((i) => l(
                 configKey: i.configKey.value,
@@ -69,14 +74,14 @@ class LocalConfigService with JHLifeCircleBeanErrorCatch implements JHLifeCircle
   }
 
   Future<String?> read({required ConfigEnum configKey, String subConfigKey = defaultSubConfigKey}) {
-    return appDb.managers.localConfig
+    return _db.managers.localConfig
         .filter((config) => config.configKey.equals(configKey.key) & config.subConfigKey.equals(subConfigKey))
         .getSingleOrNull()
         .then((value) => value?.value);
   }
 
   Future<List<LocalConfig>> readWithAllSubKeys({required ConfigEnum configKey}) {
-    return appDb.managers.localConfig.filter((config) => config.configKey.equals(configKey.key)).get().then((value) {
+    return _db.managers.localConfig.filter((config) => config.configKey.equals(configKey.key)).get().then((value) {
       return value
           .map((e) => LocalConfig(
                 configKey: ConfigEnum.from(e.configKey),
@@ -88,8 +93,13 @@ class LocalConfigService with JHLifeCircleBeanErrorCatch implements JHLifeCircle
     });
   }
 
+  /// Deletes all subkeys of only the requested configuration category.
+  Future<int> deleteWithAllSubKeys({required ConfigEnum configKey}) {
+    return _db.managers.localConfig.filter((config) => config.configKey.equals(configKey.key)).delete();
+  }
+
   Future<bool> delete({required ConfigEnum configKey, String subConfigKey = defaultSubConfigKey}) {
-    return appDb.managers.localConfig
+    return _db.managers.localConfig
         .filter((config) => config.configKey.equals(configKey.key) & config.subConfigKey.equals(subConfigKey))
         .delete()
         .then((value) => value > 0);

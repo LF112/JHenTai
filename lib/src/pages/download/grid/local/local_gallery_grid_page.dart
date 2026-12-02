@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_draggable_gridview/flutter_draggable_gridview.dart';
 import 'package:get/get.dart';
+import 'package:jhentai/src/pages/download/reset_reading_progress_action.dart';
 import 'package:jhentai/src/mixin/scroll_to_top_page_mixin.dart';
 import 'package:jhentai/src/pages/download/download_base_page.dart';
 import 'package:jhentai/src/service/local_gallery_service.dart';
@@ -49,9 +50,14 @@ class LocalGalleryGridPage extends StatelessWidget with Scroll2TopPageMixin, Gri
                   children: [const Icon(Icons.refresh), const SizedBox(width: 12), Text('refresh'.tr)],
                 ),
               ),
+              ResetReadingProgressAction.menuItem(),
             ];
           },
-          onSelected: (value) {
+          onSelected: (value) async {
+            if (value == ResetReadingProgressAction.menuValue) {
+              await ResetReadingProgressAction.confirmAndReset(context);
+              return;
+            }
             if (value == 0) {
               DownloadPageBodyTypeChangeNotification(bodyType: DownloadPageBodyType.list).dispatch(context);
             }
