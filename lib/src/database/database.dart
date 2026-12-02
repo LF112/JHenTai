@@ -63,7 +63,9 @@ part 'database.g.dart';
   ],
 )
 class AppDb extends _$AppDb {
-  AppDb() : super(_openConnection());
+  AppDb() : this.withExecutor(_openConnection());
+
+  AppDb.withExecutor(QueryExecutor executor) : super(executor);
 
   @override
   int get schemaVersion => 25;
