@@ -12,6 +12,7 @@ import 'package:j_downloader/j_downloader.dart';
 import 'package:jhentai/src/consts/eh_consts.dart';
 import 'package:jhentai/src/database/database.dart';
 import 'package:jhentai/src/exception/eh_site_exception.dart';
+import 'package:jhentai/src/model/favorite_account_page.dart';
 import 'package:jhentai/src/model/gallery_page.dart';
 import 'package:jhentai/src/model/search_config.dart';
 import 'package:jhentai/src/network/eh_ip_provider.dart';
@@ -460,6 +461,18 @@ emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
     Response response = await _getWithErrorHandler(EHConsts.EFavorite);
 
     return _parseResponse(response, parser);
+  }
+
+  Future<FavoriteAccountPage> requestFavoriteAccountPage({String? next, int? folder}) async {
+    final response = await _getWithErrorHandler(
+      EHConsts.EFavorite,
+      queryParameters: {
+        if (next != null) 'next': next,
+        if (folder != null) 'favcat': folder,
+      },
+    );
+    // Only lightweight IDs and folder metadata are needed, not gallery details.
+    return FavoriteAccountPage.fromHtml(response.data as String);
   }
 
   Future<T> requestChangeFavoriteSortOrder<T>(FavoriteSortOrder sortOrder, {HtmlParser<T>? parser}) async {
