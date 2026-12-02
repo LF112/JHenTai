@@ -9,7 +9,11 @@ class ResetReadingProgressAction {
         value: menuValue,
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          children: [const Icon(Icons.restart_alt), const SizedBox(width: 12), Text('resetReadingProgress'.tr)],
+          children: [
+            const Icon(Icons.restart_alt),
+            const SizedBox(width: 12),
+            Flexible(child: Text('resetReadingProgress'.tr, maxLines: 2, overflow: TextOverflow.ellipsis)),
+          ],
         ),
       );
 
